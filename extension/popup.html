@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeetCode Local Explainer</title>
+    <style>
+      :root {
+        --bg: #f4efe7;
+        --panel: #fff9ef;
+        --text: #2f2a24;
+        --accent: #005f73;
+        --accent-2: #ca6702;
+        --error: #a4161a;
+        --border: #dcc8a8;
+      }
+
+      body {
+        margin: 0;
+        width: 360px;
+        background: radial-gradient(circle at top left, #fef6e4, var(--bg));
+        color: var(--text);
+        font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      }
+
+      main {
+        padding: 14px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 17px;
+        letter-spacing: 0.2px;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+      }
+
+      button {
+        width: 100%;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        cursor: pointer;
+      }
+
+      .button-group {
+        display: grid;
+        gap: 8px;
+      }
+
+      .button-secondary {
+        background: linear-gradient(135deg, #0a9396, #1f7a8c);
+      }
+
+      .button-tertiary {
+        background: linear-gradient(135deg, #3b5f1a, #567a2a);
+      }
+
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .error {
+        margin: 10px 0 0;
+        color: var(--error);
+        font-size: 12px;
+      }
+
+      .success {
+        margin: 10px 0 0;
+        color: #1b5e20;
+        font-size: 12px;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .result {
+        margin-top: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--panel);
+        padding: 10px;
+        max-height: 320px;
+        overflow: auto;
+      }
+
+      .result h2 {
+        margin: 0 0 8px;
+        font-size: 13px;
+      }
+
+      .result pre {
+        margin: 0;
+        white-space: pre-wrap;
+        font-family: "IBM Plex Mono", "Consolas", monospace;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>LeetCode Local Explainer</h1>
+
+      <div class="row">
+        <label class="toggle">
+          <input id="enabledToggle" type="checkbox" />
+          Enabled
+        </label>
+        <span id="statusValue" class="status">idle</span>
+      </div>
+
+      <div class="button-group">
+        <button id="generateButton" type="button">Generate Explanation</button>
+        <button id="postLeetCodeButton" class="button-tertiary" type="button">Generate + Post to LeetCode</button>
+        <button id="postButton" class="button-secondary" type="button">Generate + Post to LinkedIn</button>
+      </div>
+
+      <p id="errorText" class="error hidden"></p>
+      <p id="successText" class="success hidden"></p>
+
+      <section id="resultSection" class="result hidden">
+        <h2>Structured Explanation</h2>
+        <pre id="resultText"></pre>
+      </section>
+
+      <section id="linkedinSection" class="result hidden">
+        <h2>LinkedIn Post</h2>
+        <pre id="linkedinText"></pre>
+      </section>
+
+      <section id="leetcodeSection" class="result hidden">
+        <h2>LeetCode Post</h2>
+        <pre id="leetcodeText"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="dist/popup.js"></script>
+  </body>
+</html>

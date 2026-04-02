@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode Local Explainer",
+  "version": "1.0.0",
+  "description": "Detect accepted LeetCode submissions and generate structured explanations using a local backend.",
+  "permissions": ["storage", "tabs", "activeTab", "scripting"],
+  "host_permissions": ["https://leetcode.com/*", "http://localhost:3000/*"],
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/*"],
+      "js": ["dist/contentScript.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "LeetCode Local Explainer",
+    "default_popup": "popup.html"
+  }
+}
